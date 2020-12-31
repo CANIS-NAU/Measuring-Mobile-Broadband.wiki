@@ -1,3 +1,4 @@
-| Data | Human Description | Format | Storage Location |
-| --- | --- | --- | --- | --- |
-| baz | bim | foo | foo | foo |
+| Data   | Description | Format |
+| ----------- | ----------- | :---: |
+| TBD     | TBD       | TBD |
+| TBD   | TBD      | TBD |
