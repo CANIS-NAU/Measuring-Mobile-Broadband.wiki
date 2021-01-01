@@ -1,4 +1,5 @@
-| Data   | Description | Format |
-| ----------- | ----------- | :---: |
-| TBD     | TBD       | TBD |
-| TBD   | TBD      | TBD |
+| Data                                                                         | Description                                                                                                      |          Format          |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | :----------------------: |
+| [SWReGAP Land Cover](https://swregap.org/data/landcover/)                    | Land cover of AZ, NV, UT, CO, and NM into 125 classes, largely relating to foliage coverage, 2 developed classes | Raster, 30m^2 resolution |
+| [SWReGAP Landform](https://swregap.org/data/landform/)                       | Landform of AZ, NV, UT, CO, and NM into 10 classes                                                               | Raster, 30m^2 resolution |
+| [NLCD 2016 Land Cover](https://www.mrlc.gov/data/nlcd-2016-land-cover-conus) | Land cover of CONUS into 20 classes, including 4 developed classes.                                              | Raster, 30m^2 resolution |
