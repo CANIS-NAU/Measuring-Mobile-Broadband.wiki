@@ -4,6 +4,9 @@ This is where we keep track of tutorials and other helpful info for understandin
 TODO
 
 # ArcGIS Tutorials
+
+### To enable the Geostatistical Analyst extension in ArcMap, go to `Customize>Extensions` and enable it with the check box.
+
 ArcGIS has an extensive collection of tutorials for their Geostatistical Analyst extension.  
 The 
 [landing page](https://desktop.arcgis.com/en/arcmap/latest/extensions/geostatistical-analyst/what-is-geostatistics-.htm)
