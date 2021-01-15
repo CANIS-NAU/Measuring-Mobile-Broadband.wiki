@@ -18,4 +18,4 @@ performance.
 - libhackrf (from the libhackrf0 aptitude package)
 - liquid-dsp
 ## Documentation
-[[Software Installation|Installation.md]]
+[[Software Installation|Installation]]
