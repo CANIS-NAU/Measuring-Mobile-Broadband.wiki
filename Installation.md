@@ -11,9 +11,9 @@ The default Wi-Fi driver in raspbian 10 buster often has a bug. I was unable to
 connect to Wi-Fi until adding the following three lines to /etc/dhcpcd.conf:
 
 <code>
-interface wlan0\
-env ifwireless=1\
-env wpa_supplicant_driver=wext\
+interface wlan0<br />
+env ifwireless=1<br />
+env wpa_supplicant_driver=wext<br />
 </code>
 
 [source](https://superuser.com/questions/1434621/set-wpa-supplicant-default-driver-on-startup/1508096)
@@ -27,26 +27,26 @@ entry like this:
 
 <code>
 network={
-	ssid="network-name"\
-	psk="password"\
-	key_mgmt=WPA-PSK\
-}\
+	ssid="network-name"<br />
+	psk="password"<br />
+	key_mgmt=WPA-PSK<br />
+}<br />
 </code>
 
 For an enterprise network, you need additional parameters. This worked for NAU's
 main network:
 
 <code>
-network={\
-	ssid="NAU"\
-	key_mgmt=WPA-EAP\
-	pairwise=CCMP\
-	group=CCMP\
-	eap=PEAP\
-	identity="username"\
-	password=hash:<hex-string>\
-	phase2="auth=MSCHAPV2"\
-}\
+network={<br />
+	ssid="NAU"<br />
+	key_mgmt=WPA-EAP<br />
+	pairwise=CCMP<br />
+	group=CCMP<br />
+	eap=PEAP<br />
+	identity="username"<br />
+	password=hash:<hex-string><br />
+	phase2="auth=MSCHAPV2"<br />
+}<br />
 </code>
 
 You need to execute the wpa_passphrase command to get the proper hex string for
@@ -64,8 +64,8 @@ You'll have to do this for XRDP too if you want remote desktop access. XRDP is
 not one of the default packages, so run the following:
 
 <code>
-sudo apt-get install xrdp\
-sudo systemctl xrdp enable\
+sudo apt-get install xrdp<br />
+sudo systemctl xrdp enable<br />
 </code>
 
 Now you won't need a monitor, keyboard, or mouse wherever you have network
@@ -119,15 +119,15 @@ Run:
 
 Output:
 <code>
-pi@raspberrypi:~/sdr-utils $ ./hackrf_rssi -f 2500\
-Current RSSI: -122.665802 dBm\
-Current RSSI: -93.010483 dBm\
-Current RSSI: -94.818237 dBm\
-Current RSSI: -93.313049 dBm\
-Current RSSI: -93.110321 dBm\
-Current RSSI: -93.543549 dBm\
-Current RSSI: -92.831261 dBm\
-Current RSSI: -92.947250 dBm\
+pi@raspberrypi:~/sdr-utils $ ./hackrf_rssi -f 2500<br />
+Current RSSI: -122.665802 dBm<br />
+Current RSSI: -93.010483 dBm<br />
+Current RSSI: -94.818237 dBm<br />
+Current RSSI: -93.313049 dBm<br />
+Current RSSI: -93.110321 dBm<br />
+Current RSSI: -93.543549 dBm<br />
+Current RSSI: -92.831261 dBm<br />
+Current RSSI: -92.947250 dBm<br />
 </code>
 
 It'll constantly stream output until you kill it with Control-C or it times
