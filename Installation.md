@@ -84,6 +84,11 @@ packages provide C/C++ libraries.
 Once you have these packages installed run the hackrf_info command as a sanity
 check. It'll give you an error if there is anything wrong with your HackRF One
 device.
+### liquid-dsp
+This software has to be cloned from github and compiled manually. It generalizes
+the usage of different SDR devices.
+
+[Github Repo](https://github.com/jgaeddert/liquid-dsp)
 ### qspectrumanalyzer
 Install this via pip:
 
@@ -97,3 +102,33 @@ documentation](https://pypi.org/project/QSpectrumAnalyzer/) of the software.
 
 ![Screenshot from spectrum analyzer](analyzer_screenshot.png?raw=true
 "Screenshot from spectrum analyzer")
+## RSSI Measuring
+### Example
+This program, taken from [here](https://github.com/mackmgg/sdr-utils) will
+estimate RSSI over a given frequency range.
+
+Compile:
+<code>
+gCc -Wall -o hackrf_rssi hackrf_rssi.c -lm -lc -lliquid -lhackrf
+</code>
+
+Run:
+<code>
+./hackrf_rssi
+</code>
+
+Output:
+<code>
+pi@raspberrypi:~/sdr-utils $ ./hackrf_rssi -f 2500<br/>
+Current RSSI: -122.665802 dBm<br/>
+Current RSSI: -93.010483 dBm<br/>
+Current RSSI: -94.818237 dBm<br/>
+Current RSSI: -93.313049 dBm<br/>
+Current RSSI: -93.110321 dBm<br/>
+Current RSSI: -93.543549 dBm<br/>
+Current RSSI: -92.831261 dBm<br/>
+Current RSSI: -92.947250 dBm<br/>
+</code>
+
+It'll constantly stream output until you kill it with Control-C or it times
+out. You can set a time by using the -t option of the program.
