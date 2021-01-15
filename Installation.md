@@ -10,9 +10,9 @@ the raspberry pi without monitor or keyboard connected to it.
 The default Wi-Fi driver in raspbian 10 buster had a bug. We added these three
 lines to /etc/hdcpcd.conf:
 
-interface wlan0
-env ifwireless=1
-env wpa_supplicant_driver=wext
+interface wlan0<br/>
+env ifwireless=1<br/>
+env wpa_supplicant_driver=wext<br/>
 
 [source](https://superuser.com/questions/1434621/set-wpa-supplicant-default-driver-on-startup/1508096)
 
