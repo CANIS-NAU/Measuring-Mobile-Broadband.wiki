@@ -23,29 +23,25 @@ in the top right or configure your network in
 For most Wi-Fi networks you'll need your wpa_supplicant.conf to look have an
 entry like this:
 
-<code>
-network={
-	ssid="network-name"<br />
-	psk="password"<br />
-	key_mgmt=WPA-PSK<br />
-}<br />
-</code>
+	network={
+		ssid="network-name"
+		psk="password"
+		key_mgmt=WPA-PSK
+	}
 
 For an enterprise network, you need additional parameters. This worked for NAU's
 main network:
 
-<code>
-network={<br />
-	ssid="NAU"<br />
-	key_mgmt=WPA-EAP<br />
-	pairwise=CCMP<br />
-	group=CCMP<br />
-	eap=PEAP<br />
-	identity="username"<br />
-	password=hash:<hex-string><br />
-	phase2="auth=MSCHAPV2"<br />
-}<br />
-</code>
+	network={
+		ssid="NAU"
+		key_mgmt=WPA-EAP
+		pairwise=CCMP
+		group=CCMP
+		eap=PEAP
+		identity="username"
+		password=hash:<hex-string>
+		phase2="auth=MSCHAPV2"
+	}
 
 You need to execute the wpa_passphrase command to get the proper hex string for
 wpa_supplicant. The hash will allow you to avoid having your NAU password
@@ -54,17 +50,13 @@ recorded somewhere in plain text.
 By default the SSH service does not run on boot. You'll need to run this command
 to enable it to auto-start on boot:
 
-<code>
-sudo systemctl ssh enable
-</code>
+	sudo systemctl ssh enable
 
 You'll have to do this for XRDP too if you want remote desktop access. XRDP is
 not one of the default packages, so run the following:
 
-<code>
-sudo apt-get install xrdp<br />
-sudo systemctl xrdp enable<br />
-</code>
+	sudo apt-get install xrdp
+	sudo systemctl xrdp enable
 
 Now you won't need a monitor, keyboard, or mouse wherever you have network
 access. To add an additional network to wpa_supplicant.conf you can plug the
@@ -90,9 +82,7 @@ the usage of different SDR devices.
 ### qspectrumanalyzer
 Install this via pip:
 
-<code>
-pip3 install qspectrumanalyzer
-</code>
+	pip3 install qspectrumanalyzer
 
 This is a simple to use GUI that'll show you what the amplitude of all signals
 over the spectrum range of the HackRF One. Here's [the
@@ -106,27 +96,25 @@ This program, taken from [here](https://github.com/mackmgg/sdr-utils) will
 estimate RSSI over a given frequency range.
 
 Compile:
-<code>
-gCc -Wall -o hackrf_rssi hackrf_rssi.c -lm -lc -lliquid -lhackrf
-</code>
+
+	gcc -Wall -o hackrf_rssi hackrf_rssi.c -lm -lc -lliquid -lhackrf
 
 Run:
-<code>
-./hackrf_rssi
-</code>
+
+	./hackrf_rssi
+
 
 Output:
-<code>
-pi@raspberrypi:~/sdr-utils $ ./hackrf_rssi -f 2500<br />
-Current RSSI: -122.665802 dBm<br />
-Current RSSI: -93.010483 dBm<br />
-Current RSSI: -94.818237 dBm<br />
-Current RSSI: -93.313049 dBm<br />
-Current RSSI: -93.110321 dBm<br />
-Current RSSI: -93.543549 dBm<br />
-Current RSSI: -92.831261 dBm<br />
-Current RSSI: -92.947250 dBm<br />
-</code>
+
+	pi@raspberrypi:~/sdr-utils $ ./hackrf_rssi -f 2500
+	Current RSSI: -122.665802 dBm
+	Current RSSI: -93.010483 dBm
+	Current RSSI: -94.818237 dBm
+	Current RSSI: -93.313049 dBm
+	Current RSSI: -93.110321 dBm
+	Current RSSI: -93.543549 dBm
+	Current RSSI: -92.831261 dBm
+	Current RSSI: -92.947250 dBm
 
 It'll constantly stream output until you kill it with Control-C or it times
 out. You can set a time by using the -t option of the program.
