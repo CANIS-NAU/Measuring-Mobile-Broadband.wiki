@@ -5,6 +5,12 @@ TODO
 
 # ArcGIS Tutorials
 
+## For ArcGIS Pro
+
+### An ArcGIS Online account is required, file a ticket with ITS to have them create the account, then after logging in click your name in the top right, `Manage Portals>Licensing>Configure your licensing options` and enable the required extensions. Then restart ArcGIS Pro and they will be enabled. 
+
+
+## For ArcGIS Classic
 ### To enable the Geostatistical Analyst extension in ArcMap, go to `Customize>Extensions` and enable it with the check box. Then add it to the main toolbar by right clicking in empty space and clicking the entry for Geostatistical Analyst
 
 ArcGIS has an extensive collection of tutorials for their Geostatistical Analyst extension.  
