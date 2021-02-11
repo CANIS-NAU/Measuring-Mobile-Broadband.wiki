@@ -43,9 +43,16 @@ main network:
 		phase2="auth=MSCHAPV2"
 	}
 
-You need to execute the wpa_passphrase command to get the proper hex string for
-wpa_supplicant. The hash will allow you to avoid having your NAU password
-recorded somewhere in plain text.
+To obtain the hash you need to run these commands:
+
+	read -p "Enter NAU password: " -s MYPASS
+	echo -n "$MYPASS" | iconv -t utf16le | openssl md4
+	
+In the output of the second command you'll find the 32 digit hex string
+representing the md4 hash. The hash will allow you to avoid having your NAU
+password recorded somewhere in plain text. If you don't care to use a hash,
+you could also use your plaintext password.
+
 ### SSH and XRDP
 By default the SSH service does not run on boot. You'll need to run this command
 to enable it to auto-start on boot:
