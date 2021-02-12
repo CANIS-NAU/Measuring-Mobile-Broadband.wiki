@@ -57,13 +57,13 @@ you could also use your plaintext password.
 By default the SSH service does not run on boot. You'll need to run this command
 to enable it to auto-start on boot:
 
-	sudo systemctl ssh enable
+	sudo systemctl enable ssh
 
 You'll have to do this for XRDP too if you want remote desktop access. XRDP is
 not one of the default packages, so run the following:
 
 	sudo apt-get install xrdp
-	sudo systemctl xrdp enable
+	sudo systemctl enable xrdp
 
 Now you won't need a monitor, keyboard, or mouse wherever you have network
 access. To add an additional network to wpa_supplicant.conf you can plug the
@@ -72,18 +72,50 @@ to the files on the microSD.
 
 Another popular option for a remote desktop is VNC. But XRDP tends to perform
 better and may offer better compatibility with windows clients.
+
+#### Discovering the local IP address of your raspberry pi
+One bottleneck will often be finding the right local IP address of the pi. When
+you have a monitor+keyboard+mouse connected you can of course run ifconfig to
+discover the local IP address. But if you do not have access to these I'd
+suggest using nmap. You can use the nmap command to scan the local network and
+get open ports. In the configuration I've described here there should be only
+two open ports.
+
+	Nmap scan report for 10.18.92.84
+	Host is up (0.0087s latency).
+	Not shown: 998 closed ports
+	PORT     STATE SERVICE
+	22/tcp   open  ssh
+	3389/tcp open  ms-wbt-server
+	
+	
+Above is a snippet of output from running:
+
+	nmap -T4 <local-ip-prefix>/24	
+	
+On my local network I only found one host with both ssh and ms-wbt-server
+enabled. I then ssh'd into the pi using:
+
+	ssh pi@10.18.92.84
+
+If you are on ipv4 the local IP prefix should be your own local IP address, but
+replace the last octet with 0.
+
 ## Spectrum Analysis Software
 ### hackrf tools
 You'll need the hackrf, libhackrf-dev, and libhackrf0 aptitude packages to use
 the HackRF One device. The hackrf package provides CLI tools and the other two
 packages provide C/C++ libraries.
 
+	sudo apt-get install hackrf libhackrf-dev libhackrf0
+
 Once you have these packages installed run the hackrf_info command as a sanity
 check. It'll give you an error if there is anything wrong with your HackRF One
 device.
 ### liquid-dsp
 This software has to be cloned from github and compiled manually. It generalizes
-the usage of different SDR devices.
+the usage of different SDR devices. Follow the installation instructions from
+the repository closely.
 
 [Github Repo](https://github.com/jgaeddert/liquid-dsp)
 ### qspectrumanalyzer
