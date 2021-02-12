@@ -94,15 +94,17 @@ two open ports.
 	
 Above is a snippet of output from running:
 
-	nmap -T4 10.18.92.0/24	
+	nmap -T4 10.18.92.0/23
 	
 On my local network I only found one host with both ssh and ms-wbt-server
 enabled. I then ssh'd into the pi using:
 
 	ssh pi@10.18.92.84
 
-If you are on ipv4 the local IP prefix should be your own local IP address, but
-replace the last octet with 0.
+If you are on ipv4 the local IP prefix should be your own local IP address,
+slash, however many significant bits there are in your netmask. Example:
+255.255.254.0 would indicate 23 significant bits whereas 255.255.255.0 would
+indicate 24 significant bits. You can get your netmask by running ifconfig.
 
 ## Spectrum Analysis Software
 ### hackrf tools
