@@ -3,6 +3,9 @@ For permanent storage the Raspberry Pi's use a microSD card. The easiest way to
 install the OS is to reformat the microSD card with a FAT partition and copy the
 New Out Of Box Software (NOOBS) zip file to the microSD. Some distributors of
 Raspberry Pi kits pre-load the microSD with NOOBS.
+
+NOOBS is a GUI installer for raspbian and should be pretty straight forward to
+navigate.
 ## Headless Setup
 We needed a "headless" configuration of the raspberry pi. This way we can use
 the raspberry pi without monitor, keyboard, or mouse connected to it.
