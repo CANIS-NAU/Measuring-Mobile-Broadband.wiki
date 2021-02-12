@@ -94,7 +94,7 @@ two open ports.
 	
 Above is a snippet of output from running:
 
-	nmap -T4 <local-ip-prefix>/24	
+	nmap -T4 10.18.92.0/24	
 	
 On my local network I only found one host with both ssh and ms-wbt-server
 enabled. I then ssh'd into the pi using:
