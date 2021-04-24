@@ -1,23 +1,27 @@
+In order to measure wireless signal performance with a [Raspberry Pi](https://www.raspberrypi.org/help/what-%20is-a-raspberry-pi/) and [HackRF One](https://greatscottgadgets.com/hackrf/one/), we need to ensure that the correct software is installed on the Pi.
+
 # Raspbian
 For permanent storage the Raspberry Pi's use a microSD card. The easiest way to
 install the OS is to reformat the microSD card with a FAT partition and copy the
 New Out Of Box Software (NOOBS) zip file to the microSD. Some distributors of
 Raspberry Pi kits pre-load the microSD with NOOBS.
 
-NOOBS is a GUI installer for raspbian and should be pretty straight forward to
+NOOBS is a GUI installer for the Raspbian OS and should be pretty straight forward to
 navigate.
+
+[NOOBS Installation Documentation](https://www.raspberrypi.org/documentation/installation/noobs.md)
 ## Headless Setup
-We needed a "headless" configuration of the raspberry pi. This way we can use
-the raspberry pi without monitor, keyboard, or mouse connected to it.
+We need a "headless" configuration of the Raspberry Pi. This means that
+the Raspberry Pi can be used without monitor, keyboard, or mouse physically connected to it.
 ### Connecting to Wi-Fi
-The default Wi-Fi driver in raspbian 10 buster often has a bug. I was unable to
+The default Wi-Fi driver in Raspbian 10 Buster often has a bug. I was unable to
 connect to Wi-Fi until adding the following three lines to /etc/dhcpcd.conf:
 
 	interface wlan0
 	env ifwireless=1
 	env wpa_supplicant_driver=wext
 
-[source](https://superuser.com/questions/1434621/set-wpa-supplicant-default-driver-on-startup/1508096)
+[Source for the solution to the bug mentioned above](https://superuser.com/questions/1434621/set-wpa-supplicant-default-driver-on-startup/1508096)
 
 Once those lines are added you could either use the GUI and click the Wi-Fi icon
 in the top right or configure your network in
@@ -76,12 +80,12 @@ to the files on the microSD.
 Another popular option for a remote desktop is VNC. But XRDP tends to perform
 better and may offer better compatibility with windows clients.
 
-#### Discovering the local IP address of your raspberry pi
-One bottleneck will often be finding the right local IP address of the pi. When
+#### Discovering the local IP address of your Raspberry Pi
+One bottleneck will often be finding the right local IP address of the Pi. When
 you have a monitor+keyboard+mouse connected you can of course run ifconfig to
 discover the local IP address. But if you do not have access to these I'd
 suggest using nmap. You can use the nmap command to scan the local network and
-get open ports. In the configuration I've described here there should be only
+get open ports. [What is Nmap and How to Use It](https://www.varonis.com/blog/nmap-commands/). In the configuration I've described here there should be only
 two open ports.
 
 	Nmap scan report for 10.18.92.84
@@ -97,14 +101,14 @@ Above is a snippet of output from running:
 	nmap -T4 10.18.92.0/23
 	
 On my local network I only found one host with both ssh and ms-wbt-server
-enabled. I then ssh'd into the pi using:
+enabled. I then ssh'd into the Pi using:
 
 	ssh pi@10.18.92.84
 
 If you are on ipv4 the local IP prefix should be your own local IP address,
 slash, however many significant bits there are in your netmask. Example:
 255.255.254.0 would indicate 23 significant bits whereas 255.255.255.0 would
-indicate 24 significant bits. You can get your netmask by running ifconfig.
+indicate 24 significant bits. You can get your netmask by running ifconfig. [What is ifconfig and How to Use It](https://www.geeksforgeeks.org/ifconfig-command-in-linux-with-examples/).
 
 ## Spectrum Analysis Software
 ### hackrf tools
@@ -118,19 +122,20 @@ Once you have these packages installed run the hackrf_info command as a sanity
 check. It'll give you an error if there is anything wrong with your HackRF One
 device.
 ### liquid-dsp
-This software has to be cloned from github and compiled manually. It generalizes
+This software has to be cloned from github and compiled manually. liquid-dsp generalizes
 the usage of different SDR devices. Follow the installation instructions from
-the repository closely.
+the repository closely. It may be beneficial to know 
+which directory you are cloning repositories in. 
 
-[Github Repo](https://github.com/jgaeddert/liquid-dsp)
+[Github Repo for liquid-dsp](https://github.com/jgaeddert/liquid-dsp)
 ### qspectrumanalyzer
-Install this via pip:
+Install this via [pip](https://realpython.com/what-is-pip/):
 
 	pip3 install qspectrumanalyzer
 
 This is a simple to use GUI that'll show you what the amplitude of all signals
-over the spectrum range of the HackRF One. Here's [the
-documentation](https://pypi.org/project/QSpectrumAnalyzer/) of the software.
+over the spectrum range of the HackRF One. Here's [The
+Documentation](https://pypi.org/project/QSpectrumAnalyzer/) of the software.
 
 ![Screenshot from spectrum analyzer](analyzer_screenshot.png?raw=true
 "Screenshot from spectrum analyzer")
@@ -162,3 +167,5 @@ Output:
 
 It'll constantly stream output until you kill it with Control-C or it times
 out. You can set a time by using the -t option of the program.
+
+You now have all the software needed to measure wireless signal performance with a Raspberry Pi and HackRF One.
